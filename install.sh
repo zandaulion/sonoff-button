@@ -9,7 +9,8 @@ install_dir="$HOME/.local/share/sonoff-button"
 mkdir -p "$install_dir" "$HOME/.local/bin" "$HOME/.config/systemd/user"
 chmod 700 "$install_dir"
 cp "$source_dir/src/controller.py" "$source_dir/src/listener.py" "$install_dir/"
-python3 -m venv "$install_dir/venv"
+python_bin=$(readlink -f -- "$(command -v python3)")
+"$python_bin" -m venv "$install_dir/venv"
 "$install_dir/venv/bin/python" -m pip install -r "$source_dir/requirements.txt"
 "$install_dir/venv/bin/python" - "$install_dir" <<'PY'
 import pathlib

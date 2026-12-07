@@ -29,7 +29,7 @@ fi
 umask 022
 cat > "$rule" <<EOF
 # Managed by sonoff-button
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="$name", RUN+="/usr/bin/setfacl -m u:$SUDO_USER:r /dev/%k"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="$name", RUN+="/usr/bin/setfacl -m u:$SUDO_USER:r /dev/input/%k"
 EOF
 udevadm control --reload-rules
 setfacl -m "u:$SUDO_USER:r" "$resolved"
